@@ -1,0 +1,7 @@
+Removed Pin From Net: NetName=+5 Pin=J4-3
+Change Component Footprint: Designator=J4 Old Footprint=BORNERA3 New Footprint=BORNERA2
+Change Component Comment : Designator=J4 Old Comment=BORNERA 3 New Comment=BORNERA 2
+Added Component: Designator=J8(BORNERA2)
+Added Pin To Net: NetName=+5 Pin=J8-1
+Added Pin To Net: NetName=GND Pin=J8-2
+Added Member To Class: ClassName=esquematico Member=Component J8 BORNERA 2

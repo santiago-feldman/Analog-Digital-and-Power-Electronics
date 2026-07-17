@@ -1,0 +1,8 @@
+Change Component Footprint: Designator=C4 Old Footprint=CAP300/150 New Footprint=CAP400/200
+Change Component Designator: OldDesignator=L1i NewDesignator=TP1
+Change Component Designator: OldDesignator=L1o NewDesignator=TP2
+Change Component Designator: OldDesignator=L2i NewDesignator=TP9
+Change Component Designator: OldDesignator=L2o NewDesignator=TP10
+Change Component Designator: OldDesignator=L3i NewDesignator=TP15
+Change Component Designator: OldDesignator=L3o NewDesignator=TP16
+Added Member To Class: ClassName=TP2_PCB Member=Component TP6 TPt6

@@ -1,0 +1,8 @@
+Change Component Comment : Designator=R5 Old Comment=RES New Comment=470k
+Added Component: Designator=R1(RES400)
+Added Pin To Net: NetName=Vref Pin=R1-2
+Added Pin To Net: NetName=NetR1_1 Pin=R1-1
+Added Pin To Net: NetName=NetR1_1 Pin=U1-5
+Added Pin To Net: NetName=NetR1_1 Pin=U1-12
+Added Net: Name=NetR1_1
+Added Member To Class: ClassName=TP2_PCB Member=Component R1 10k

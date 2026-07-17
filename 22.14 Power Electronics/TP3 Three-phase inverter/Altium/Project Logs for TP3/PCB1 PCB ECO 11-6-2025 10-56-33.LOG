@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=Hin2 Pin=U1-3
+Removed Pin From Net: NetName=Lin2 Pin=U1-5
+Removed Pin From Net: NetName=Hin3 Pin=U2-3
+Removed Pin From Net: NetName=Lin3 Pin=U2-5
+Removed Pin From Net: NetName=Hin1 Pin=U3-3
+Removed Pin From Net: NetName=Lin1 Pin=U3-5
+Added Pin To Net: NetName=Hin1 Pin=U1-3
+Added Pin To Net: NetName=Lin1 Pin=U1-5
+Added Pin To Net: NetName=Hin2 Pin=U2-3
+Added Pin To Net: NetName=Lin2 Pin=U2-5
+Added Pin To Net: NetName=Hin3 Pin=U3-3
+Added Pin To Net: NetName=Lin3 Pin=U3-5

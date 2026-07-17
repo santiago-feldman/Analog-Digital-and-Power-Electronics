@@ -1,0 +1,6 @@
+Change Component Footprint: Designator=C5 Old Footprint=CAP200 New Footprint=RAD-0.3
+Change Component Footprint: Designator=C11 Old Footprint=CAP200 New Footprint=RAD-0.3
+Change Component Footprint: Designator=C13 Old Footprint=CAP200 New Footprint=RAD-0.3
+Change Component Comment : Designator=C5 Old Comment=100nF 500v New Comment=Cap
+Change Component Comment : Designator=C11 Old Comment=100nF New Comment=Cap
+Change Component Comment : Designator=C13 Old Comment=100nF New Comment=Cap

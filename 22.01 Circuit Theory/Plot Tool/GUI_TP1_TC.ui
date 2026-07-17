@@ -1,0 +1,758 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout" stretch="1,6">
+    <item>
+     <layout class="QHBoxLayout" name="menu_layout" stretch="0,0,1,0">
+      <item>
+       <widget class="QGroupBox" name="importardatos_group">
+        <property name="title">
+         <string/>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_2">
+         <item row="2" column="0">
+          <widget class="QRadioButton" name="funcion1_datos">
+           <property name="text">
+            <string>Función 1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QPushButton" name="csv_button">
+           <property name="text">
+            <string>CSV</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QRadioButton" name="funcion2_datos">
+           <property name="text">
+            <string>Función 2</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QRadioButton" name="funcion3_datos">
+           <property name="text">
+            <string>Función 3</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="0">
+          <widget class="QRadioButton" name="funcion5_datos">
+           <property name="text">
+            <string>Función 5</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QPushButton" name="ltspice_button">
+           <property name="text">
+            <string>LTSpice</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QRadioButton" name="funcion4_datos">
+           <property name="text">
+            <string>Función 4</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="importardatos_label">
+           <property name="font">
+            <font>
+             <weight>75</weight>
+             <bold>true</bold>
+             <underline>true</underline>
+            </font>
+           </property>
+           <property name="text">
+            <string>Importar Datos</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="funciontransfer_group">
+        <property name="title">
+         <string/>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_3">
+         <item row="5" column="0">
+          <widget class="QRadioButton" name="funcion3_tf">
+           <property name="text">
+            <string>Función 3</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="0">
+          <widget class="QRadioButton" name="funcion4_tf">
+           <property name="text">
+            <string>Función 4</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QRadioButton" name="funcion2_tf">
+           <property name="text">
+            <string>Función 2</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QRadioButton" name="funcion1_tf">
+           <property name="text">
+            <string>Función 1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="0">
+          <widget class="QRadioButton" name="funcion5_tf">
+           <property name="text">
+            <string>Función 5</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QLabel" name="numer_label_">
+           <property name="text">
+            <string>Numerador</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLineEdit" name="numer_edit"/>
+         </item>
+         <item row="4" column="1">
+          <widget class="QLabel" name="denom_label">
+           <property name="text">
+            <string>Denominador</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLineEdit" name="denom_edit"/>
+         </item>
+         <item row="6" column="2">
+          <widget class="QPushButton" name="agregartf_button">
+           <property name="text">
+            <string>Aceptar</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="2">
+          <widget class="QPushButton" name="borrartf_button">
+           <property name="text">
+            <string>Borrar</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0" colspan="3">
+          <widget class="QLabel" name="transferfuncion_label">
+           <property name="font">
+            <font>
+             <weight>75</weight>
+             <bold>true</bold>
+             <underline>true</underline>
+            </font>
+           </property>
+           <property name="text">
+            <string>Función Transferencia</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="funciontransfershow_layout">
+        <item>
+         <widget class="QLabel" name="numerador_label">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="Line" name="linea_cociente">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="denominador_label">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="visual_group">
+        <property name="title">
+         <string/>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_4">
+         <item row="1" column="3">
+          <widget class="QLabel" name="grilla_label">
+           <property name="text">
+            <string>Grilla</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="3">
+          <widget class="QRadioButton" name="grillacompleta_button">
+           <property name="text">
+            <string>Completa</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="3">
+          <widget class="QRadioButton" name="grillasimple_button">
+           <property name="text">
+            <string>Simple</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="3">
+          <widget class="QPushButton" name="actualizarvisual_button">
+           <property name="text">
+            <string>Actualizar</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="3">
+          <widget class="QRadioButton" name="grillavacia_button">
+           <property name="text">
+            <string>Vacía</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0" colspan="3">
+          <widget class="QLabel" name="visualizacion_label">
+           <property name="font">
+            <font>
+             <weight>75</weight>
+             <bold>true</bold>
+             <underline>true</underline>
+            </font>
+           </property>
+           <property name="text">
+            <string>Visualización</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QCheckBox" name="funcion1_visual">
+           <property name="text">
+            <string>Función 1</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="0">
+          <widget class="QCheckBox" name="funcion4_visual">
+           <property name="text">
+            <string>Función 4</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="2">
+          <widget class="QLabel" name="origen3_label">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="0">
+          <widget class="QCheckBox" name="funcion5_visual">
+           <property name="text">
+            <string>Función 5</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="2">
+          <widget class="QLabel" name="origen2_label">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="QLabel" name="origen1_label">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QLabel" name="origen_label">
+           <property name="text">
+            <string>Origen</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="2">
+          <widget class="QLabel" name="origen5_label">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="2">
+          <widget class="QLabel" name="origen4_label">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QCheckBox" name="funcion2_visual">
+           <property name="text">
+            <string>Función 2</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QCheckBox" name="funcion3_visual">
+           <property name="text">
+            <string>Función 3</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="puntos_label">
+           <property name="text">
+            <string>Puntos</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QCheckBox" name="funcion1_puntos">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QCheckBox" name="funcion2_puntos">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QCheckBox" name="funcion3_puntos">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QCheckBox" name="funcion4_puntos">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="1">
+          <widget class="QCheckBox" name="funcion5_puntos">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="plots_layout" stretch="3,1">
+      <item>
+       <layout class="QVBoxLayout" name="graphs_layout">
+        <item>
+         <widget class="QTabWidget" name="plots_tabs">
+          <property name="currentIndex">
+           <number>0</number>
+          </property>
+          <widget class="QWidget" name="tab_1">
+           <attribute name="title">
+            <string>Bode</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_2" stretch="1,1">
+            <item>
+             <widget class="QWidget" name="bodeamplitud_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_5">
+               <item>
+                <layout class="QVBoxLayout" name="bodeamplitud_layout"/>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="bodefase_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_6">
+               <item>
+                <layout class="QVBoxLayout" name="bodefase_layout"/>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tab_2">
+           <attribute name="title">
+            <string>Polos, Ceros y Temporal</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_4" stretch="1,8,8">
+            <item>
+             <layout class="QVBoxLayout" name="entradaedit_layout">
+              <item>
+               <layout class="QGridLayout" name="entrada_layout" columnstretch="1,1,1,1,1,1,1,1,1">
+                <item row="0" column="2">
+                 <widget class="QLabel" name="freq_label">
+                  <property name="text">
+                   <string>Frecuencia</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="5">
+                 <widget class="QLineEdit" name="amp_edit"/>
+                </item>
+                <item row="0" column="0">
+                 <widget class="QLabel" name="label">
+                  <property name="text">
+                   <string>Entrada</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QComboBox" name="entrada_combobox">
+                  <item>
+                   <property name="text">
+                    <string>Senoide</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Pulso</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Pulso periódico</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Diente de sierra</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Impulso unitario</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+                <item row="0" column="3">
+                 <widget class="QLineEdit" name="freq_edit"/>
+                </item>
+                <item row="0" column="4">
+                 <widget class="QLabel" name="amp_label">
+                  <property name="text">
+                   <string>Amplitud</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="6">
+                 <widget class="QLabel" name="duty_label">
+                  <property name="text">
+                   <string>Duty cycle</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="7">
+                 <widget class="QLineEdit" name="duty_edit"/>
+                </item>
+                <item row="0" column="8">
+                 <widget class="QPushButton" name="actualizarentrada_button">
+                  <property name="text">
+                   <string>Actualizar</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="polosyceros_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_8">
+               <item>
+                <layout class="QVBoxLayout" name="polosyceros_layout"/>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="rtatemporal_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_9">
+               <item>
+                <layout class="QVBoxLayout" name="rtatemporal_layout"/>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="plotsettings_layout">
+        <item row="9" column="1">
+         <widget class="QLineEdit" name="maxy1_edit"/>
+        </item>
+        <item row="18" column="1">
+         <widget class="QLineEdit" name="etiqx2_edit"/>
+        </item>
+        <item row="14" column="0">
+         <widget class="QLabel" name="titulo1_label">
+          <property name="text">
+           <string>Titulo Gráfico 1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="16" column="1">
+         <widget class="QLineEdit" name="etiqx1_edit"/>
+        </item>
+        <item row="15" column="0">
+         <widget class="QLabel" name="titulo2_label">
+          <property name="text">
+           <string>Titulo Gráfico 2</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QCheckBox" name="seeg2_button">
+          <property name="text">
+           <string>Gráfico 2</string>
+          </property>
+         </widget>
+        </item>
+        <item row="19" column="1">
+         <widget class="QLineEdit" name="etiqy2_edit"/>
+        </item>
+        <item row="7" column="1">
+         <widget class="QLineEdit" name="maxx1_edit"/>
+        </item>
+        <item row="18" column="0">
+         <widget class="QLabel" name="etiquetax2_label">
+          <property name="text">
+           <string>Etiqueta X Gráfico 2</string>
+          </property>
+         </widget>
+        </item>
+        <item row="9" column="0">
+         <widget class="QLineEdit" name="miny1_edit"/>
+        </item>
+        <item row="16" column="0">
+         <widget class="QLabel" name="etiquetax1_label">
+          <property name="text">
+           <string>Etiqueta X Gráfico 1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="10" column="0">
+         <widget class="QLabel" name="rangox2_label">
+          <property name="text">
+           <string>Rango X Gráfico 2</string>
+          </property>
+         </widget>
+        </item>
+        <item row="6" column="0">
+         <widget class="QLabel" name="rangox1_label">
+          <property name="text">
+           <string>Rango X Gráfico 1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="11" column="1">
+         <widget class="QLineEdit" name="maxx2_edit"/>
+        </item>
+        <item row="8" column="0">
+         <widget class="QLabel" name="rangoy1_label">
+          <property name="text">
+           <string>Rango Y Gráfico 1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="17" column="1">
+         <widget class="QLineEdit" name="etiqy1_edit"/>
+        </item>
+        <item row="13" column="0">
+         <widget class="QLineEdit" name="miny2_edit"/>
+        </item>
+        <item row="14" column="1">
+         <widget class="QLineEdit" name="titulo1_edit"/>
+        </item>
+        <item row="17" column="0">
+         <widget class="QLabel" name="etiquetay1_label">
+          <property name="text">
+           <string>Etiqueta Y Gráfico 1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="fontsizelabels_label">
+          <property name="text">
+           <string>Tamaño Etiquetas</string>
+          </property>
+         </widget>
+        </item>
+        <item row="12" column="0">
+         <widget class="QLabel" name="rangoy2_label">
+          <property name="text">
+           <string>Rango Y Gráfico 2</string>
+          </property>
+         </widget>
+        </item>
+        <item row="19" column="0">
+         <widget class="QLabel" name="etiquetay2_label">
+          <property name="text">
+           <string>Etiqueta Y Gráfico 2</string>
+          </property>
+         </widget>
+        </item>
+        <item row="15" column="1">
+         <widget class="QLineEdit" name="titulo2_edit"/>
+        </item>
+        <item row="20" column="1">
+         <widget class="QPushButton" name="actualizargrafs_button">
+          <property name="text">
+           <string>Actualizar</string>
+          </property>
+         </widget>
+        </item>
+        <item row="7" column="0">
+         <widget class="QLineEdit" name="minx1_edit"/>
+        </item>
+        <item row="11" column="0">
+         <widget class="QLineEdit" name="minx2_edit"/>
+        </item>
+        <item row="13" column="1">
+         <widget class="QLineEdit" name="maxy2_edit"/>
+        </item>
+        <item row="20" column="0">
+         <widget class="QGroupBox" name="hzorradgroup">
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QRadioButton" name="hz_button">
+             <property name="text">
+              <string>Hz</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="rads_button">
+             <property name="text">
+              <string>rad/s</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="fontsizetitles_edit"/>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="fontsizetitle_label">
+          <property name="text">
+           <string>Tamaño Titulos</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="fontsizelegend_labels">
+          <property name="text">
+           <string>Tamaño Leyenda</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QLineEdit" name="fontsizelabels_edit"/>
+        </item>
+        <item row="5" column="1">
+         <widget class="QLineEdit" name="fontsizelegend_edit"/>
+        </item>
+        <item row="1" column="0">
+         <widget class="QCheckBox" name="seeg1_button">
+          <property name="text">
+           <string>Gráfico 1</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0" colspan="2">
+         <widget class="QGroupBox" name="linlog_group">
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_2">
+           <item>
+            <widget class="QRadioButton" name="lineal_button">
+             <property name="text">
+              <string>Lineal</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="logaritmic_button">
+             <property name="text">
+              <string>Logaritmica</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

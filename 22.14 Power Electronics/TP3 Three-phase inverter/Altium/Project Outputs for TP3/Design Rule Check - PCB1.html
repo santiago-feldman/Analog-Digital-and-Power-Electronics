@@ -1,0 +1,693 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">13/6/2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">15:48:23</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc" class="file"><acronym title="C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc">C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">119</td></tr>
+</table>
+</td>
+</table><a name="ID3XIESQTNFUGQ4TJYMVYAYZUNDK1B1HTXTLPCWN5B4ZUW0QUUN2I"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFDQ4W3WHS4LQEBMKRJNS4YE2MHT3T3Z5ONM5BQEO5JM0KE3SL2SF">Clearance Constraint (Gap=0.4mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKMYVM1QVKQZVC2EWMM2PVVQSLJ1NITTWDH5RGQEBQ224RDXMGAQB">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFTNDWBTMRZOLC0FOOZEPZK5C4JFJX4GOL4ULUWMUFEFGFUVEES5J">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID24JL1MLPUSAXD55EVQSTAKJHDF44HWVPPFPM1LCVYZEN22CRPXVB">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID451U20LEARYHCBJV0HJUW1R05EFFL0RYPLLD0ELD0FELWJGZRDZJ">Width Constraint (Min=0.254mm) (Max=2mm) (Preferred=0.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSQBPCWNJEHPPM5IXOFJHZB5QCKHEJHIQBU1W1LJVLOELQJV1EGYL">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0UQEKTDPACGGHTRQQQTPZ1MTFP00PJY0U2IYCSMZNSHY1FONLH4E">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5KDF3SKEDKWRMWKRSZBOBB0OYIEDNSARCV2PH4LQWEHFAUCDD4TO">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5GTGF0WKPT0PN50MQILBFCEYANLQ11J0HK2XL0FMWJTKGXBV1AYE">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWRDF2D2FFTCHINCKTOCVA54ZPPDPVLP4ILLVFL5VSXBXPI42WBJ">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGU0IN44RXLZHHOA5HMOTW5ZXOILS0Q0Z5GWJIYLXTBUOSGCNB4NM">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">66</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAETOM2IIV1XJEF0FL3V41RIVDJVWWTAKQZ1J45M2HVNP0IDRPQQG">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">53</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWQLNT1RX5OGUJ0D5Y5XSCLODJJTGTSU0DUQBZBMWZVWTOVEEHCXD">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYDVS1A5F2ROGEW0YKFYFE3J5IJNSZ4ENBWXCWRG5ZNV0AJM1TTTP">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">119</td>
+</tr>
+</table><br><a name="IDGU0IN44RXLZHHOA5HMOTW5ZXOILS0Q0Z5GWJIYLXTBUOSGCNB4NM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4214.001mil|Location2.X=4221.668mil|Location1.Y=4726.405mil|Location2.Y=4734.071mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4214.001mil|Location2.X=4221.668mil|Location1.Y=4726.405mil|Location2.Y=4734.071mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (86.233mm,94.748mm) on Top Overlay And Pad D1-1(82.556mm,94.748mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4391.167mil|Location2.X=4398.833mil|Location1.Y=4549.239mil|Location2.Y=4556.906mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4391.167mil|Location2.X=4398.833mil|Location1.Y=4549.239mil|Location2.Y=4556.906mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (86.233mm,94.748mm) on Top Overlay And Pad D1-2(86.233mm,91.071mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.006mil|Location2.X=4575.672mil|Location1.Y=4715.658mil|Location2.Y=4723.325mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4568.006mil|Location2.X=4575.672mil|Location1.Y=4715.658mil|Location2.Y=4723.325mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (86.233mm,94.748mm) on Top Overlay And Pad D1-3(89.91mm,94.748mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4380.421mil|Location2.X=4388.087mil|Location1.Y=4903.244mil|Location2.Y=4910.91mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4380.421mil|Location2.X=4388.087mil|Location1.Y=4903.244mil|Location2.Y=4910.91mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (86.233mm,94.748mm) on Top Overlay And Pad D1-4(86.233mm,98.425mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3945.616mil|Location2.X=3956.866mil|Location1.Y=4634.379mil|Location2.Y=4645.629mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3945.616mil|Location2.X=3956.866mil|Location1.Y=4634.379mil|Location2.Y=4645.629mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C1-1(76.073mm,92.456mm) on Multi-Layer And Text "+" (74.803mm,93.218mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4018.01mil|Location2.X=4029.26mil|Location1.Y=4605.74mil|Location2.Y=4616.99mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4018.01mil|Location2.X=4029.26mil|Location1.Y=4605.74mil|Location2.Y=4616.99mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.024mm &lt; 0.254mm) Between Pad C1-1(76.073mm,92.456mm) on Multi-Layer And Text "Q1" (76.733mm,90.195mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.024mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.134mil|Location2.X=3599.384mil|Location1.Y=4259.371mil|Location2.Y=4270.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.134mil|Location2.X=3599.384mil|Location1.Y=4259.371mil|Location2.Y=4270.621mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C15-1(64.77mm,82.931mm) on Multi-Layer And Text "+" (66.04mm,82.169mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3568.134mil|Location2.X=3579.384mil|Location1.Y=3829.371mil|Location2.Y=3840.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3568.134mil|Location2.X=3579.384mil|Location1.Y=3829.371mil|Location2.Y=3840.621mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C17-1(64.262mm,72.009mm) on Multi-Layer And Text "+" (65.532mm,71.247mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.134mil|Location2.X=3599.384mil|Location1.Y=3084.371mil|Location2.Y=3095.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.134mil|Location2.X=3599.384mil|Location1.Y=3084.371mil|Location2.Y=3095.621mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C18-1(64.77mm,53.086mm) on Multi-Layer And Text "+" (66.04mm,52.324mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3593.134mil|Location2.X=3604.384mil|Location1.Y=2639.371mil|Location2.Y=2650.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3593.134mil|Location2.X=3604.384mil|Location1.Y=2639.371mil|Location2.Y=2650.621mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C20-1(64.897mm,41.783mm) on Multi-Layer And Text "+" (66.167mm,41.021mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3603.134mil|Location2.X=3614.384mil|Location1.Y=1909.371mil|Location2.Y=1920.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3603.134mil|Location2.X=3614.384mil|Location1.Y=1909.371mil|Location2.Y=1920.621mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C21-1(65.151mm,23.241mm) on Multi-Layer And Text "+" (66.421mm,22.479mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3558.134mil|Location2.X=3569.384mil|Location1.Y=1489.371mil|Location2.Y=1500.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3558.134mil|Location2.X=3569.384mil|Location1.Y=1489.371mil|Location2.Y=1500.621mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad C23-1(64.008mm,12.573mm) on Multi-Layer And Text "+" (65.278mm,11.811mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4392.167mil|Location2.X=4399.833mil|Location1.Y=3930.147mil|Location2.Y=3937.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4392.167mil|Location2.X=4399.833mil|Location1.Y=3930.147mil|Location2.Y=3937.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C5-2(85.598mm,74.295mm) on Multi-Layer And Text "TP3" (86.258mm,73mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3235.176mil|Location2.X=3242.843mil|Location1.Y=1802.128mil|Location2.Y=1809.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3235.176mil|Location2.X=3242.843mil|Location1.Y=1802.128mil|Location2.Y=1809.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C7-2(57.15mm,21.082mm) on Multi-Layer And Text "C12" (56.032mm,19.025mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3250.176mil|Location2.X=3257.843mil|Location1.Y=2977.128mil|Location2.Y=2984.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3250.176mil|Location2.X=3257.843mil|Location1.Y=2977.128mil|Location2.Y=2984.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C9-2(57.531mm,50.927mm) on Multi-Layer And Text "C14" (56.413mm,48.87mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2905.616mil|Location2.X=2916.866mil|Location1.Y=4619.379mil|Location2.Y=4630.629mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2905.616mil|Location2.X=2916.866mil|Location1.Y=4619.379mil|Location2.Y=4630.629mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.19mm &lt; 0.254mm) Between Pad Cbulk-1(49.657mm,92.075mm) on Multi-Layer And Text "+" (48.387mm,92.837mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.19mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4562.867mil|Location2.X=4570.533mil|Location1.Y=4717.742mil|Location2.Y=4725.408mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4562.867mil|Location2.X=4570.533mil|Location1.Y=4717.742mil|Location2.Y=4725.408mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad D1-3(89.91mm,94.748mm) on Multi-Layer And Track (90.304mm,94.528mm)(100.104mm,94.528mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2225.776mil|Location2.X=2233.443mil|Location1.Y=1480.147mil|Location2.Y=1487.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2225.776mil|Location2.X=2233.443mil|Location1.Y=1480.147mil|Location2.Y=1487.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R12-1(30.48mm,11.938mm) on Multi-Layer And Text "J8" (30.582mm,10.77mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3907.118mil|Location2.X=3914.785mil|Location1.Y=3853.744mil|Location2.Y=3861.411mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3907.118mil|Location2.X=3914.785mil|Location1.Y=3853.744mil|Location2.Y=3861.411mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-2(74.676mm,72.771mm) on Multi-Layer And Text "TP4" (70.129mm,71.73mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3498.125mil|Location2.X=3505.791mil|Location1.Y=2104.147mil|Location2.Y=2111.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3498.125mil|Location2.X=3505.791mil|Location1.Y=2104.147mil|Location2.Y=2111.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-1(63.881mm,28.956mm) on Multi-Layer And Text "C21" (60.249mm,26.619mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3901.134mil|Location2.X=3908.801mil|Location1.Y=2123.147mil|Location2.Y=2130.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3901.134mil|Location2.X=3908.801mil|Location1.Y=2123.147mil|Location2.Y=2130.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-2(74.041mm,28.956mm) on Multi-Layer And Text "D6" (71.247mm,27.102mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3388.461mil|Location2.X=3396.127mil|Location1.Y=3273.844mil|Location2.Y=3281.51mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3388.461mil|Location2.X=3396.127mil|Location1.Y=3273.844mil|Location2.Y=3281.51mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-1(61.595mm,58.166mm) on Multi-Layer And Text "C18" (59.893mm,56.439mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3938.354mil|Location2.X=3946.021mil|Location1.Y=1536.393mil|Location2.Y=1544.06mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3938.354mil|Location2.X=3946.021mil|Location1.Y=1536.393mil|Location2.Y=1544.06mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-2(75.057mm,14.478mm) on Multi-Layer And Text "TP10" (70.383mm,12.421mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2702.154mil|Location2.X=2709.82mil|Location1.Y=3245.151mil|Location2.Y=3252.817mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2702.154mil|Location2.X=2709.82mil|Location1.Y=3245.151mil|Location2.Y=3252.817mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-2(42.545mm,57.023mm) on Multi-Layer And Text "C10" (42.316mm,55.855mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.099mil|Location2.X=3780.349mil|Location1.Y=1442.544mil|Location2.Y=1453.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.099mil|Location2.X=3780.349mil|Location1.Y=1442.544mil|Location2.Y=1453.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP10-1(71.628mm,10.16mm) on Multi-Layer And Track (70.231mm,11.557mm)(73.025mm,11.557mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3766.206mil|Location2.X=3777.456mil|Location1.Y=1349.099mil|Location2.Y=1360.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3766.206mil|Location2.X=3777.456mil|Location1.Y=1349.099mil|Location2.Y=1360.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP10-1(71.628mm,10.16mm) on Multi-Layer And Track (70.231mm,8.763mm)(70.231mm,11.557mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.099mil|Location2.X=3780.349mil|Location1.Y=1346.206mil|Location2.Y=1357.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.099mil|Location2.X=3780.349mil|Location1.Y=1346.206mil|Location2.Y=1357.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP10-1(71.628mm,10.16mm) on Multi-Layer And Track (70.231mm,8.763mm)(73.025mm,8.763mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3862.544mil|Location2.X=3873.794mil|Location1.Y=1349.099mil|Location2.Y=1360.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3862.544mil|Location2.X=3873.794mil|Location1.Y=1349.099mil|Location2.Y=1360.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP10-1(71.628mm,10.16mm) on Multi-Layer And Track (73.025mm,8.763mm)(73.025mm,11.557mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4506.206mil|Location2.X=4517.456mil|Location1.Y=4229.099mil|Location2.Y=4240.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4506.206mil|Location2.X=4517.456mil|Location1.Y=4229.099mil|Location2.Y=4240.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP1-1(90.424mm,83.312mm) on Multi-Layer And Track (89.027mm,81.915mm)(89.027mm,84.709mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4509.099mil|Location2.X=4520.349mil|Location1.Y=4226.206mil|Location2.Y=4237.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4509.099mil|Location2.X=4520.349mil|Location1.Y=4226.206mil|Location2.Y=4237.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP1-1(90.424mm,83.312mm) on Multi-Layer And Track (89.027mm,81.915mm)(91.821mm,81.915mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4509.099mil|Location2.X=4520.349mil|Location1.Y=4322.544mil|Location2.Y=4333.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4509.099mil|Location2.X=4520.349mil|Location1.Y=4322.544mil|Location2.Y=4333.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP1-1(90.424mm,83.312mm) on Multi-Layer And Track (89.027mm,84.709mm)(91.821mm,84.709mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4602.544mil|Location2.X=4613.794mil|Location1.Y=4229.099mil|Location2.Y=4240.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4602.544mil|Location2.X=4613.794mil|Location1.Y=4229.099mil|Location2.Y=4240.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP1-1(90.424mm,83.312mm) on Multi-Layer And Track (91.821mm,81.915mm)(91.821mm,84.709mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4301.206mil|Location2.X=4312.456mil|Location1.Y=4324.099mil|Location2.Y=4335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4301.206mil|Location2.X=4312.456mil|Location1.Y=4324.099mil|Location2.Y=4335.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP2-1(85.217mm,85.725mm) on Multi-Layer And Track (83.82mm,84.328mm)(83.82mm,87.122mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4304.099mil|Location2.X=4315.349mil|Location1.Y=4321.206mil|Location2.Y=4332.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4304.099mil|Location2.X=4315.349mil|Location1.Y=4321.206mil|Location2.Y=4332.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP2-1(85.217mm,85.725mm) on Multi-Layer And Track (83.82mm,84.328mm)(86.614mm,84.328mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4304.099mil|Location2.X=4315.349mil|Location1.Y=4417.544mil|Location2.Y=4428.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4304.099mil|Location2.X=4315.349mil|Location1.Y=4417.544mil|Location2.Y=4428.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP2-1(85.217mm,85.725mm) on Multi-Layer And Track (83.82mm,87.122mm)(86.614mm,87.122mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4397.544mil|Location2.X=4408.794mil|Location1.Y=4324.099mil|Location2.Y=4335.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4397.544mil|Location2.X=4408.794mil|Location1.Y=4324.099mil|Location2.Y=4335.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP2-1(85.217mm,85.725mm) on Multi-Layer And Track (86.614mm,84.328mm)(86.614mm,87.122mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4391.206mil|Location2.X=4402.456mil|Location1.Y=3734.099mil|Location2.Y=3745.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4391.206mil|Location2.X=4402.456mil|Location1.Y=3734.099mil|Location2.Y=3745.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP3-1(87.503mm,70.739mm) on Multi-Layer And Track (86.106mm,69.342mm)(86.106mm,72.136mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4394.099mil|Location2.X=4405.349mil|Location1.Y=3731.206mil|Location2.Y=3742.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4394.099mil|Location2.X=4405.349mil|Location1.Y=3731.206mil|Location2.Y=3742.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP3-1(87.503mm,70.739mm) on Multi-Layer And Track (86.106mm,69.342mm)(88.9mm,69.342mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4394.099mil|Location2.X=4405.349mil|Location1.Y=3827.544mil|Location2.Y=3838.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4394.099mil|Location2.X=4405.349mil|Location1.Y=3827.544mil|Location2.Y=3838.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP3-1(87.503mm,70.739mm) on Multi-Layer And Track (86.106mm,72.136mm)(88.9mm,72.136mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4487.544mil|Location2.X=4498.794mil|Location1.Y=3734.099mil|Location2.Y=3745.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4487.544mil|Location2.X=4498.794mil|Location1.Y=3734.099mil|Location2.Y=3745.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP3-1(87.503mm,70.739mm) on Multi-Layer And Track (88.9mm,69.342mm)(88.9mm,72.136mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3756.206mil|Location2.X=3767.456mil|Location1.Y=3684.099mil|Location2.Y=3695.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3756.206mil|Location2.X=3767.456mil|Location1.Y=3684.099mil|Location2.Y=3695.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP4-1(71.374mm,69.469mm) on Multi-Layer And Track (69.977mm,68.072mm)(69.977mm,70.866mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3759.099mil|Location2.X=3770.349mil|Location1.Y=3681.206mil|Location2.Y=3692.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3759.099mil|Location2.X=3770.349mil|Location1.Y=3681.206mil|Location2.Y=3692.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP4-1(71.374mm,69.469mm) on Multi-Layer And Track (69.977mm,68.072mm)(72.771mm,68.072mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3759.099mil|Location2.X=3770.349mil|Location1.Y=3777.544mil|Location2.Y=3788.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3759.099mil|Location2.X=3770.349mil|Location1.Y=3777.544mil|Location2.Y=3788.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP4-1(71.374mm,69.469mm) on Multi-Layer And Track (69.977mm,70.866mm)(72.771mm,70.866mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3852.544mil|Location2.X=3863.794mil|Location1.Y=3684.099mil|Location2.Y=3695.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3852.544mil|Location2.X=3863.794mil|Location1.Y=3684.099mil|Location2.Y=3695.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP4-1(71.374mm,69.469mm) on Multi-Layer And Track (72.771mm,68.072mm)(72.771mm,70.866mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3176.206mil|Location2.X=3187.456mil|Location1.Y=3389.099mil|Location2.Y=3400.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3176.206mil|Location2.X=3187.456mil|Location1.Y=3389.099mil|Location2.Y=3400.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP5-1(56.642mm,61.976mm) on Multi-Layer And Track (55.245mm,60.579mm)(55.245mm,63.373mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3179.099mil|Location2.X=3190.349mil|Location1.Y=3386.206mil|Location2.Y=3397.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3179.099mil|Location2.X=3190.349mil|Location1.Y=3386.206mil|Location2.Y=3397.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP5-1(56.642mm,61.976mm) on Multi-Layer And Track (55.245mm,60.579mm)(58.039mm,60.579mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3179.099mil|Location2.X=3190.349mil|Location1.Y=3482.544mil|Location2.Y=3493.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3179.099mil|Location2.X=3190.349mil|Location1.Y=3482.544mil|Location2.Y=3493.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP5-1(56.642mm,61.976mm) on Multi-Layer And Track (55.245mm,63.373mm)(58.039mm,63.373mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3272.544mil|Location2.X=3283.794mil|Location1.Y=3389.099mil|Location2.Y=3400.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3272.544mil|Location2.X=3283.794mil|Location1.Y=3389.099mil|Location2.Y=3400.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP5-1(56.642mm,61.976mm) on Multi-Layer And Track (58.039mm,60.579mm)(58.039mm,63.373mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4296.206mil|Location2.X=4307.456mil|Location1.Y=2124.099mil|Location2.Y=2135.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4296.206mil|Location2.X=4307.456mil|Location1.Y=2124.099mil|Location2.Y=2135.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP6-1(85.09mm,29.845mm) on Multi-Layer And Track (83.693mm,28.448mm)(83.693mm,31.242mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4299.099mil|Location2.X=4310.349mil|Location1.Y=2121.206mil|Location2.Y=2132.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4299.099mil|Location2.X=4310.349mil|Location1.Y=2121.206mil|Location2.Y=2132.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP6-1(85.09mm,29.845mm) on Multi-Layer And Track (83.693mm,28.448mm)(86.487mm,28.448mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4299.099mil|Location2.X=4310.349mil|Location1.Y=2217.544mil|Location2.Y=2228.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4299.099mil|Location2.X=4310.349mil|Location1.Y=2217.544mil|Location2.Y=2228.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP6-1(85.09mm,29.845mm) on Multi-Layer And Track (83.693mm,31.242mm)(86.487mm,31.242mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4392.544mil|Location2.X=4403.794mil|Location1.Y=2124.099mil|Location2.Y=2135.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4392.544mil|Location2.X=4403.794mil|Location1.Y=2124.099mil|Location2.Y=2135.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP6-1(85.09mm,29.845mm) on Multi-Layer And Track (86.487mm,28.448mm)(86.487mm,31.242mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4351.206mil|Location2.X=4362.456mil|Location1.Y=2469.099mil|Location2.Y=2480.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4351.206mil|Location2.X=4362.456mil|Location1.Y=2469.099mil|Location2.Y=2480.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP7-1(86.487mm,38.608mm) on Multi-Layer And Track (85.09mm,37.211mm)(85.09mm,40.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4354.099mil|Location2.X=4365.349mil|Location1.Y=2466.206mil|Location2.Y=2477.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4354.099mil|Location2.X=4365.349mil|Location1.Y=2466.206mil|Location2.Y=2477.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP7-1(86.487mm,38.608mm) on Multi-Layer And Track (85.09mm,37.211mm)(87.884mm,37.211mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4354.099mil|Location2.X=4365.349mil|Location1.Y=2562.544mil|Location2.Y=2573.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4354.099mil|Location2.X=4365.349mil|Location1.Y=2562.544mil|Location2.Y=2573.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP7-1(86.487mm,38.608mm) on Multi-Layer And Track (85.09mm,40.005mm)(87.884mm,40.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4447.544mil|Location2.X=4458.794mil|Location1.Y=2469.099mil|Location2.Y=2480.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4447.544mil|Location2.X=4458.794mil|Location1.Y=2469.099mil|Location2.Y=2480.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP7-1(86.487mm,38.608mm) on Multi-Layer And Track (87.884mm,37.211mm)(87.884mm,40.005mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4105.154mil|Location2.X=4112.82mil|Location1.Y=2860.164mil|Location2.Y=2867.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4105.154mil|Location2.X=4112.82mil|Location1.Y=2860.164mil|Location2.Y=2867.83mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad TP8-1(79.502mm,47.498mm) on Multi-Layer And Text "Q6" (77.114mm,46.253mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4076.206mil|Location2.X=4087.456mil|Location1.Y=2819.099mil|Location2.Y=2830.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4076.206mil|Location2.X=4087.456mil|Location1.Y=2819.099mil|Location2.Y=2830.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP8-1(79.502mm,47.498mm) on Multi-Layer And Track (78.105mm,46.101mm)(78.105mm,48.895mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4079.099mil|Location2.X=4090.349mil|Location1.Y=2816.206mil|Location2.Y=2827.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4079.099mil|Location2.X=4090.349mil|Location1.Y=2816.206mil|Location2.Y=2827.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP8-1(79.502mm,47.498mm) on Multi-Layer And Track (78.105mm,46.101mm)(80.899mm,46.101mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4079.099mil|Location2.X=4090.349mil|Location1.Y=2912.544mil|Location2.Y=2923.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4079.099mil|Location2.X=4090.349mil|Location1.Y=2912.544mil|Location2.Y=2923.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP8-1(79.502mm,47.498mm) on Multi-Layer And Track (78.105mm,48.895mm)(80.899mm,48.895mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4172.544mil|Location2.X=4183.794mil|Location1.Y=2819.099mil|Location2.Y=2830.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4172.544mil|Location2.X=4183.794mil|Location1.Y=2819.099mil|Location2.Y=2830.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP8-1(79.502mm,47.498mm) on Multi-Layer And Track (80.899mm,46.101mm)(80.899mm,48.895mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4491.206mil|Location2.X=4502.456mil|Location1.Y=1599.099mil|Location2.Y=1610.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4491.206mil|Location2.X=4502.456mil|Location1.Y=1599.099mil|Location2.Y=1610.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP9-1(90.043mm,16.51mm) on Multi-Layer And Track (88.646mm,15.113mm)(88.646mm,17.907mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4494.099mil|Location2.X=4505.349mil|Location1.Y=1596.206mil|Location2.Y=1607.456mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4494.099mil|Location2.X=4505.349mil|Location1.Y=1596.206mil|Location2.Y=1607.456mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP9-1(90.043mm,16.51mm) on Multi-Layer And Track (88.646mm,15.113mm)(91.44mm,15.113mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4494.099mil|Location2.X=4505.349mil|Location1.Y=1692.544mil|Location2.Y=1703.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4494.099mil|Location2.X=4505.349mil|Location1.Y=1692.544mil|Location2.Y=1703.794mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP9-1(90.043mm,16.51mm) on Multi-Layer And Track (88.646mm,17.907mm)(91.44mm,17.907mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4587.544mil|Location2.X=4598.794mil|Location1.Y=1599.099mil|Location2.Y=1610.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4587.544mil|Location2.X=4598.794mil|Location1.Y=1599.099mil|Location2.Y=1610.349mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.147mm &lt; 0.254mm) Between Pad TP9-1(90.043mm,16.51mm) on Multi-Layer And Track (91.44mm,15.113mm)(91.44mm,17.907mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.147mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2782.128mil|Location2.X=2789.794mil|Location1.Y=3255.147mil|Location2.Y=3262.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2782.128mil|Location2.X=2789.794mil|Location1.Y=3255.147mil|Location2.Y=3262.814mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U2-1(46.228mm,57.277mm) on Multi-Layer And Text "C10" (42.316mm,55.855mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDAETOM2IIV1XJEF0FL3V41RIVDJVWWTAKQZ1J45M2HVNP0IDRPQQG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3204.921mil|Location2.X=3212.587mil|Location1.Y=1797.904mil|Location2.Y=1805.571mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3204.921mil|Location2.X=3212.587mil|Location1.Y=1797.904mil|Location2.Y=1805.571mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (57.15mm,21.082mm) on Top Overlay And Text "C12" (56.032mm,19.025mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3298.491mil|Location2.X=3309.741mil|Location1.Y=3944.331mil|Location2.Y=3955.912mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3298.491mil|Location2.X=3309.741mil|Location1.Y=3944.331mil|Location2.Y=3955.912mil|Absolute=True">Silk To Silk Clearance Constraint: (0.13mm &lt; 0.254mm) Between Arc (57.404mm,74.041mm) on Top Overlay And Text "C6" (58.674mm,74.803mm) on Top Overlay Silk Text to Silk Clearance [0.13mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3219.921mil|Location2.X=3227.587mil|Location1.Y=2972.904mil|Location2.Y=2980.571mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3219.921mil|Location2.X=3227.587mil|Location1.Y=2972.904mil|Location2.Y=2980.571mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (57.531mm,50.927mm) on Top Overlay And Text "C14" (56.413mm,48.87mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3357.121mil|Location2.X=3364.788mil|Location1.Y=2920.884mil|Location2.Y=2928.55mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3357.121mil|Location2.X=3364.788mil|Location1.Y=2920.884mil|Location2.Y=2928.55mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (64.77mm,50.546mm) on Top Overlay And Text "C14" (56.413mm,48.87mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3453.113mil|Location2.X=3460.78mil|Location1.Y=2809.133mil|Location2.Y=2816.799mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3453.113mil|Location2.X=3460.78mil|Location1.Y=2809.133mil|Location2.Y=2816.799mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (64.77mm,50.546mm) on Top Overlay And Text "C20" (59.995mm,45.161mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3409.338mil|Location2.X=3420.639mil|Location1.Y=4005.055mil|Location2.Y=4016.305mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3409.338mil|Location2.X=3420.639mil|Location1.Y=4005.055mil|Location2.Y=4016.305mil|Absolute=True">Silk To Silk Clearance Constraint: (0.13mm &lt; 0.254mm) Between Arc (64.77mm,80.391mm) on Top Overlay And Text "C6" (58.674mm,74.803mm) on Top Overlay Silk Text to Silk Clearance [0.13mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3356.389mil|Location2.X=3367.639mil|Location1.Y=1793.823mil|Location2.Y=1805.073mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3356.389mil|Location2.X=3367.639mil|Location1.Y=1793.823mil|Location2.Y=1805.073mil|Absolute=True">Silk To Silk Clearance Constraint: (0.055mm &lt; 0.254mm) Between Arc (65.151mm,20.701mm) on Top Overlay And Text "C12" (56.032mm,19.025mm) on Top Overlay Silk Text to Silk Clearance [0.055mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3424.134mil|Location2.X=3431.801mil|Location1.Y=1664.154mil|Location2.Y=1671.82mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3424.134mil|Location2.X=3431.801mil|Location1.Y=1664.154mil|Location2.Y=1671.82mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (65.151mm,20.701mm) on Top Overlay And Text "C23" (59.131mm,15.951mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4047.157mil|Location2.X=4054.824mil|Location1.Y=4547.167mil|Location2.Y=4554.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4047.157mil|Location2.X=4054.824mil|Location1.Y=4547.167mil|Location2.Y=4554.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (76.073mm,94.996mm) on Top Overlay And Text "Q1" (76.733mm,90.195mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4412.16mil|Location2.X=4419.827mil|Location1.Y=3901.555mil|Location2.Y=3909.222mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4412.16mil|Location2.X=4419.827mil|Location1.Y=3901.555mil|Location2.Y=3909.222mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (85.598mm,74.295mm) on Top Overlay And Text "TP3" (86.258mm,73mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4197.128mil|Location2.X=4204.794mil|Location1.Y=3005.151mil|Location2.Y=3012.817mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4197.128mil|Location2.X=4204.794mil|Location1.Y=3005.151mil|Location2.Y=3012.817mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Region (0 hole(s)) Top Overlay And Text "TP8" (78.257mm,49.759mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3806.372mil|Location2.X=3817.622mil|Location1.Y=4957.875mil|Location2.Y=4969.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3806.372mil|Location2.X=3817.622mil|Location1.Y=4957.875mil|Location2.Y=4969.125mil|Absolute=True">Silk To Silk Clearance Constraint: (0.178mm &lt; 0.254mm) Between Text "C1" (71.171mm,100.889mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0.178mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3327.371mil|Location2.X=3338.621mil|Location1.Y=4408.359mil|Location2.Y=4419.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3327.371mil|Location2.X=3338.621mil|Location1.Y=4408.359mil|Location2.Y=4419.609mil|Absolute=True">Silk To Silk Clearance Constraint: (0.103mm &lt; 0.254mm) Between Text "C15" (59.437mm,86.233mm) on Top Overlay And Text "C3" (56.54mm,85.446mm) on Top Overlay Silk Text to Silk Clearance [0.103mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3474.128mil|Location2.X=3481.794mil|Location1.Y=3278.147mil|Location2.Y=3285.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3474.128mil|Location2.X=3481.794mil|Location1.Y=3278.147mil|Location2.Y=3285.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C18" (59.893mm,56.439mm) on Top Overlay And Track (62.865mm,58.166mm)(63.627mm,58.166mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3494.121mil|Location2.X=3501.788mil|Location1.Y=3278.147mil|Location2.Y=3285.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3494.121mil|Location2.X=3501.788mil|Location1.Y=3278.147mil|Location2.Y=3285.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C18" (59.893mm,56.439mm) on Top Overlay And Track (63.627mm,57.15mm)(63.627mm,59.182mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3496.649mil|Location2.X=3504.316mil|Location1.Y=3250.684mil|Location2.Y=3258.351mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3496.649mil|Location2.X=3504.316mil|Location1.Y=3250.684mil|Location2.Y=3258.351mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C18" (59.893mm,56.439mm) on Top Overlay And Track (63.627mm,57.15mm)(69.723mm,57.15mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2383.167mil|Location2.X=2390.833mil|Location1.Y=3201.167mil|Location2.Y=3208.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2383.167mil|Location2.X=2390.833mil|Location1.Y=3201.167mil|Location2.Y=3208.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C19" (35.23mm,55.194mm) on Top Overlay And Track (34.417mm,56.007mm)(40.513mm,56.007mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3702.154mil|Location2.X=3709.82mil|Location1.Y=4960.15mil|Location2.Y=4967.817mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3702.154mil|Location2.X=3709.82mil|Location1.Y=4960.15mil|Location2.Y=4967.817mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "C2" (67.716mm,99.416mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2768.164mil|Location2.X=2775.83mil|Location1.Y=4954.167mil|Location2.Y=4961.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2768.164mil|Location2.X=2775.83mil|Location1.Y=4954.167mil|Location2.Y=4961.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Cbulk" (44.755mm,100.533mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4219.167mil|Location2.X=4226.833mil|Location1.Y=4951.167mil|Location2.Y=4958.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4219.167mil|Location2.X=4226.833mil|Location1.Y=4951.167mil|Location2.Y=4958.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "D1" (81.864mm,100.127mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3786.167mil|Location2.X=3793.833mil|Location1.Y=4421.167mil|Location2.Y=4428.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3786.167mil|Location2.X=3793.833mil|Location1.Y=4421.167mil|Location2.Y=4428.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "D3" (70.866mm,85.903mm) on Top Overlay And Track (66.421mm,86.995mm)(72.517mm,86.995mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3851.167mil|Location2.X=3858.833mil|Location1.Y=4433.17mil|Location2.Y=4440.837mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3851.167mil|Location2.X=3858.833mil|Location1.Y=4433.17mil|Location2.Y=4440.837mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "D3" (70.866mm,85.903mm) on Top Overlay And Track (72.517mm,86.995mm)(72.517mm,89.027mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3801.167mil|Location2.X=3808.833mil|Location1.Y=2096.167mil|Location2.Y=2103.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3801.167mil|Location2.X=3808.833mil|Location1.Y=2096.167mil|Location2.Y=2103.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "D6" (71.247mm,27.102mm) on Top Overlay And Track (65.913mm,27.94mm)(72.009mm,27.94mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3831.167mil|Location2.X=3838.833mil|Location1.Y=2123.138mil|Location2.Y=2130.804mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3831.167mil|Location2.X=3838.833mil|Location1.Y=2123.138mil|Location2.Y=2130.804mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "D6" (71.247mm,27.102mm) on Top Overlay And Track (72.009mm,27.94mm)(72.009mm,29.972mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3829.37mil|Location2.X=3840.62mil|Location1.Y=2128.397mil|Location2.Y=2139.647mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3829.37mil|Location2.X=3840.62mil|Location1.Y=2128.397mil|Location2.Y=2139.647mil|Absolute=True">Silk To Silk Clearance Constraint: (0.104mm &lt; 0.254mm) Between Text "D6" (71.247mm,27.102mm) on Top Overlay And Track (72.009mm,28.956mm)(72.771mm,28.956mm) on Top Overlay Silk Text to Silk Clearance [0.104mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4587.157mil|Location2.X=4594.824mil|Location1.Y=4958.163mil|Location2.Y=4965.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4587.157mil|Location2.X=4594.824mil|Location1.Y=4958.163mil|Location2.Y=4965.83mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "J1" (90.449mm,100.381mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3222.157mil|Location2.X=3229.824mil|Location1.Y=4951.167mil|Location2.Y=4958.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3222.157mil|Location2.X=3229.824mil|Location1.Y=4951.167mil|Location2.Y=4958.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "J3" (55.778mm,100.203mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2322.157mil|Location2.X=2329.824mil|Location1.Y=4961.163mil|Location2.Y=4968.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2322.157mil|Location2.X=2329.824mil|Location1.Y=4961.163mil|Location2.Y=4968.83mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "J4" (32.918mm,100.457mm) on Top Overlay And Track (0.127mm,100.457mm)(100.076mm,100.457mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2260.147mil|Location2.X=2267.814mil|Location1.Y=1466.167mil|Location2.Y=1473.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2260.147mil|Location2.X=2267.814mil|Location1.Y=1466.167mil|Location2.Y=1473.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "J8" (30.582mm,10.77mm) on Top Overlay And Track (31.75mm,11.938mm)(32.512mm,11.938mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2276.167mil|Location2.X=2283.833mil|Location1.Y=1480.147mil|Location2.Y=1487.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2276.167mil|Location2.X=2283.833mil|Location1.Y=1480.147mil|Location2.Y=1487.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "J8" (30.582mm,10.77mm) on Top Overlay And Track (32.512mm,10.922mm)(32.512mm,12.954mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2300.134mil|Location2.X=2307.801mil|Location1.Y=1426.167mil|Location2.Y=1433.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2300.134mil|Location2.X=2307.801mil|Location1.Y=1426.167mil|Location2.Y=1433.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "J8" (30.582mm,10.77mm) on Top Overlay And Track (32.512mm,10.922mm)(38.608mm,10.922mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4012.167mil|Location2.X=4019.833mil|Location1.Y=4077.151mil|Location2.Y=4084.817mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4012.167mil|Location2.X=4019.833mil|Location1.Y=4077.151mil|Location2.Y=4084.817mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q2" (76.606mm,76.987mm) on Top Overlay And Track (76.581mm,77.343mm)(76.581mm,89.343mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4052.154mil|Location2.X=4059.82mil|Location1.Y=4041.167mil|Location2.Y=4048.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4052.154mil|Location2.X=4059.82mil|Location1.Y=4041.167mil|Location2.Y=4048.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q2" (76.606mm,76.987mm) on Top Overlay And Track (76.581mm,77.343mm)(82.661mm,77.343mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4057.157mil|Location2.X=4064.824mil|Location1.Y=3517.147mil|Location2.Y=3524.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4057.157mil|Location2.X=4064.824mil|Location1.Y=3517.147mil|Location2.Y=3524.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q4" (76.987mm,62.509mm) on Top Overlay And Track (76.454mm,64.135mm)(82.534mm,64.135mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4021.859mil|Location2.X=4033.109mil|Location1.Y=1689.356mil|Location2.Y=1700.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4021.859mil|Location2.X=4033.109mil|Location1.Y=1689.356mil|Location2.Y=1700.606mil|Absolute=True">Silk To Silk Clearance Constraint: (0.179mm &lt; 0.254mm) Between Text "Q5" (77.114mm,16.662mm) on Top Overlay And Text "R5" (74.143mm,16.129mm) on Top Overlay Silk Text to Silk Clearance [0.179mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4032.167mil|Location2.X=4039.833mil|Location1.Y=1702.15mil|Location2.Y=1709.817mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4032.167mil|Location2.X=4039.833mil|Location1.Y=1702.15mil|Location2.Y=1709.817mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q5" (77.114mm,16.662mm) on Top Overlay And Track (76.962mm,18.034mm)(76.962mm,30.034mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.154mil|Location2.X=4079.82mil|Location1.Y=1702.15mil|Location2.Y=1709.817mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.154mil|Location2.X=4079.82mil|Location1.Y=1702.15mil|Location2.Y=1709.817mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q5" (77.114mm,16.662mm) on Top Overlay And Track (76.962mm,18.034mm)(83.042mm,18.034mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.154mil|Location2.X=4079.82mil|Location1.Y=2827.164mil|Location2.Y=2834.83mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.154mil|Location2.X=4079.82mil|Location1.Y=2827.164mil|Location2.Y=2834.83mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q6" (77.114mm,46.253mm) on Top Overlay And Track (78.105mm,46.101mm)(78.105mm,48.895mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.154mil|Location2.X=4079.82mil|Location1.Y=2817.167mil|Location2.Y=2824.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.154mil|Location2.X=4079.82mil|Location1.Y=2817.167mil|Location2.Y=2824.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "Q6" (77.114mm,46.253mm) on Top Overlay And Track (78.105mm,46.101mm)(80.899mm,46.101mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.592mil|Location2.X=3587.258mil|Location1.Y=4537.167mil|Location2.Y=4544.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.592mil|Location2.X=3587.258mil|Location1.Y=4537.167mil|Location2.Y=4544.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "R1" (63.754mm,89.941mm) on Top Overlay And Track (65.619mm,89.542mm)(65.619mm,99.342mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.134mil|Location2.X=4007.801mil|Location1.Y=3926.167mil|Location2.Y=3933.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.134mil|Location2.X=4007.801mil|Location1.Y=3926.167mil|Location2.Y=3933.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "R2" (73.762mm,74.422mm) on Top Overlay And Track (76.454mm,64.135mm)(76.454mm,76.135mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3998.878mil|Location2.X=4010.128mil|Location1.Y=3986.319mil|Location2.Y=3997.569mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3998.878mil|Location2.X=4010.128mil|Location1.Y=3986.319mil|Location2.Y=3997.569mil|Absolute=True">Silk To Silk Clearance Constraint: (0.195mm &lt; 0.254mm) Between Text "R2" (73.762mm,74.422mm) on Top Overlay And Track (76.454mm,76.135mm)(82.534mm,76.135mm) on Top Overlay Silk Text to Silk Clearance [0.195mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4019.173mil|Location2.X=4031.115mil|Location1.Y=1697.294mil|Location2.Y=1708.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4019.173mil|Location2.X=4031.115mil|Location1.Y=1697.294mil|Location2.Y=1708.544mil|Absolute=True">Silk To Silk Clearance Constraint: (0.246mm &lt; 0.254mm) Between Text "R5" (74.143mm,16.129mm) on Top Overlay And Track (76.962mm,18.034mm)(76.962mm,30.034mm) on Top Overlay Silk Text to Silk Clearance [0.246mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4019.173mil|Location2.X=4031.115mil|Location1.Y=1697.294mil|Location2.Y=1708.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4019.173mil|Location2.X=4031.115mil|Location1.Y=1697.294mil|Location2.Y=1708.544mil|Absolute=True">Silk To Silk Clearance Constraint: (0.246mm &lt; 0.254mm) Between Text "R5" (74.143mm,16.129mm) on Top Overlay And Track (76.962mm,18.034mm)(83.042mm,18.034mm) on Top Overlay Silk Text to Silk Clearance [0.246mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4020.134mil|Location2.X=4027.801mil|Location1.Y=2776.147mil|Location2.Y=2783.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4020.134mil|Location2.X=4027.801mil|Location1.Y=2776.147mil|Location2.Y=2783.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "R6" (74.27mm,43.688mm) on Top Overlay And Track (76.962mm,33.401mm)(76.962mm,45.401mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4021.693mil|Location2.X=4033.295mil|Location1.Y=2778.499mil|Location2.Y=2789.749mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4021.693mil|Location2.X=4033.295mil|Location1.Y=2778.499mil|Location2.Y=2789.749mil|Absolute=True">Silk To Silk Clearance Constraint: (0.017mm &lt; 0.254mm) Between Text "R6" (74.27mm,43.688mm) on Top Overlay And Track (76.962mm,45.401mm)(83.042mm,45.401mm) on Top Overlay Silk Text to Silk Clearance [0.017mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2291.206mil|Location2.X=2302.456mil|Location1.Y=4570.356mil|Location2.Y=4581.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2291.206mil|Location2.X=2302.456mil|Location1.Y=4570.356mil|Location2.Y=4581.606mil|Absolute=True">Silk To Silk Clearance Constraint: (0.161mm &lt; 0.254mm) Between Text "R7" (33.147mm,89.306mm) on Top Overlay And Track (32.759mm,89.796mm)(32.759mm,99.596mm) on Top Overlay Silk Text to Silk Clearance [0.161mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3907.121mil|Location2.X=3914.788mil|Location1.Y=1485.167mil|Location2.Y=1492.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3907.121mil|Location2.X=3914.788mil|Location1.Y=1485.167mil|Location2.Y=1492.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "TP10" (70.383mm,12.421mm) on Top Overlay And Track (74.041mm,12.446mm)(76.073mm,12.446mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3907.121mil|Location2.X=3914.788mil|Location1.Y=1485.167mil|Location2.Y=1492.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3907.121mil|Location2.X=3914.788mil|Location1.Y=1485.167mil|Location2.Y=1492.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "TP10" (70.383mm,12.421mm) on Top Overlay And Track (74.041mm,6.35mm)(74.041mm,12.446mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3951.167mil|Location2.X=3958.833mil|Location1.Y=1485.167mil|Location2.Y=1492.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3951.167mil|Location2.X=3958.833mil|Location1.Y=1485.167mil|Location2.Y=1492.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "TP10" (70.383mm,12.421mm) on Top Overlay And Track (75.057mm,12.446mm)(75.057mm,13.208mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3982.789mil|Location2.X=3994.039mil|Location1.Y=1488.587mil|Location2.Y=1500.959mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3982.789mil|Location2.X=3994.039mil|Location1.Y=1488.587mil|Location2.Y=1500.959mil|Absolute=True">Silk To Silk Clearance Constraint: (0.197mm &lt; 0.254mm) Between Text "TP10" (70.383mm,12.421mm) on Top Overlay And Track (76.073mm,6.35mm)(76.073mm,12.446mm) on Top Overlay Silk Text to Silk Clearance [0.197mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4416.167mil|Location2.X=4423.833mil|Location1.Y=3930.147mil|Location2.Y=3937.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4416.167mil|Location2.X=4423.833mil|Location1.Y=3930.147mil|Location2.Y=3937.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "TP3" (86.258mm,73mm) on Top Overlay And Track (86.868mm,74.295mm)(86.868mm,79.375mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4097.16mil|Location2.X=4104.827mil|Location1.Y=2955.167mil|Location2.Y=2962.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\trini\OneDrive - ITBA\ITBA\2025\1 cuat\Electronica IV\TPs\TP3\TP3\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4097.16mil|Location2.X=4104.827mil|Location1.Y=2955.167mil|Location2.Y=2962.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "TP8" (78.257mm,49.759mm) on Top Overlay And Track (76.835mm,49.657mm)(82.915mm,49.657mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

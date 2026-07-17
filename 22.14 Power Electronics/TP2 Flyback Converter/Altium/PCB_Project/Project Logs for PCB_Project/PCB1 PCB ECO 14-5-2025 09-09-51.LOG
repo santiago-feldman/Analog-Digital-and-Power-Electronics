@@ -1,0 +1,13 @@
+Removed Pin From Net: NetName=NetC7_1 Pin=R5-1
+Removed Pin From Net: NetName=NetC7_1 Pin=U1-14
+Added Component: Designator=C13(CAP200)
+Added Component: Designator=D5(DO41)
+Added Pin To Net: NetName=NetC7_1 Pin=C13-1
+Added Pin To Net: NetName=GND Pin=C13-2
+Added Pin To Net: NetName=NetC7_1 Pin=D5-1
+Added Pin To Net: NetName=NetD5_2 Pin=D5-2
+Added Pin To Net: NetName=NetD5_2 Pin=R5-1
+Added Pin To Net: NetName=NetD5_2 Pin=U1-14
+Added Net: Name=NetD5_2
+Added Member To Class: ClassName=TP2_PCB Member=Component C13 CAP
+Added Member To Class: ClassName=TP2_PCB Member=Component D5 DIODO

@@ -1,0 +1,67 @@
+Removed Pin From Net: NetName=NetC4_1 Pin=J1-1
+Removed Pin From Net: NetName=NetD2_A Pin=J1-2
+Removed Pin From Net: NetName=NetD1_A Pin=J2-1
+Removed Pin From Net: NetName=GND2 Pin=J2-2
+Removed Pin From Net: NetName=NetD4_A Pin=J4-1
+Removed Pin From Net: NetName=GND Pin=J4-2
+Removed Pin From Net: NetName=GND2 Pin=R1-1
+Removed Pin From Net: NetName=NetC1_1 Pin=R1-2
+Removed Pin From Net: NetName=GND Pin=R4-1
+Removed Pin From Net: NetName=NetC7_1 Pin=R4-2
+Removed Member From Class: ClassName=TP2_PCB Member=J4
+Removed Member From Class: ClassName=TP2_PCB Member=R1
+Removed Member From Class: ClassName=TP2_PCB Member=R4
+Added Component: Designator=TP1(TPTH)
+Added Component: Designator=TP2(TPTH)
+Added Component: Designator=TP3(TPTH)
+Added Component: Designator=TP4(TPTH)
+Added Component: Designator=TP5(TPTH)
+Added Component: Designator=TP6(TPTH)
+Added Component: Designator=TP7(TPTH)
+Added Component: Designator=TP8(TPTH)
+Added Component: Designator=TP9(TPTH)
+Added Component: Designator=TP10(TPTH)
+Added Component: Designator=TP11(TPTH)
+Added Component: Designator=TP12(TPTH)
+Added Component: Designator=TP13(TPTH)
+Added Component: Designator=TP14(TPTH)
+Added Component: Designator=TP15(TPTH)
+Added Component: Designator=TP16(TPTH)
+Added Component: Designator=TP17(TPTH)
+Added Component: Designator=TP18(TPTH)
+Added Component: Designator=TPL1i(TPTH)
+Added Component: Designator=TPL1o(TPTH)
+Added Component: Designator=TPL2i(TPTH)
+Added Component: Designator=TPL2o(TPTH)
+Added Pin To Net: NetName=NetC1_1 Pin=J1-1
+Added Pin To Net: NetName=GND2 Pin=J1-2
+Added Pin To Net: NetName=NetC7_1 Pin=J2-1
+Added Pin To Net: NetName=GND Pin=J2-2
+Added Pin To Net: NetName=NetD4_A Pin=TP3-1
+Added Pin To Net: NetName=GND Pin=TP6-1
+Added Pin To Net: NetName=NetC4_1 Pin=TPL1i-1
+Added Pin To Net: NetName=NetD2_A Pin=TPL1o-1
+Added Pin To Net: NetName=NetD1_A Pin=TPL2i-1
+Added Pin To Net: NetName=GND2 Pin=TPL2o-1
+Added Member To Class: ClassName=TP2_PCB Member=Component TP1 TPL1i
+Added Member To Class: ClassName=TP2_PCB Member=Component TP2 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP3 TPL3i
+Added Member To Class: ClassName=TP2_PCB Member=Component TP4 TPL1o
+Added Member To Class: ClassName=TP2_PCB Member=Component TP5 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP6 TPL3o
+Added Member To Class: ClassName=TP2_PCB Member=Component TP7 TPL2i
+Added Member To Class: ClassName=TP2_PCB Member=Component TP8 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP9 TPL2o
+Added Member To Class: ClassName=TP2_PCB Member=Component TP10 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP11 TPL3i
+Added Member To Class: ClassName=TP2_PCB Member=Component TP12 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP13 TPL3o
+Added Member To Class: ClassName=TP2_PCB Member=Component TP14 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP15 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP16 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP17 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP18 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TPL1i TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TPL1o TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TPL2i TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TPL2o TP

@@ -1,0 +1,6 @@
+Change Component Footprint: Designator=D1 Old Footprint=ONSC-AXIAL_LEAD-2-267-05_V New Footprint=DO-41
+Change Component Footprint: Designator=D2 Old Footprint=ONSC-AXIAL_LEAD-2-267-05_V New Footprint=DO-41
+Change Component Footprint: Designator=D4 Old Footprint=ONSC-AXIAL_LEAD-2-267-05_V New Footprint=DO-41
+Change Component Comment: Designator=D1 Old Comment=MUR460 New Comment=DIODO
+Change Component Comment: Designator=D2 Old Comment=MUR460 New Comment=DIODO
+Change Component Comment: Designator=D4 Old Comment=MUR460 New Comment=DIODO

@@ -1,0 +1,6 @@
+Added Component: Designator=TP21(TPTH)
+Added Component: Designator=TP23(TPTH)
+Added Pin To Net: NetName=NetC7_1 Pin=U1-17
+Change Net Name : Old Net Name=NetC7_1 New Net Name=Vo
+Added Member To Class: ClassName=TP2_PCB Member=Component TP21 TP
+Added Member To Class: ClassName=TP2_PCB Member=Component TP23 TP

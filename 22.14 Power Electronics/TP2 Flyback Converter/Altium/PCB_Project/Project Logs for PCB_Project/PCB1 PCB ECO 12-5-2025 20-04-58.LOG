@@ -1,0 +1,10 @@
+Removed Pin From Net: NetName=GND Pin=C1-2
+Removed Pin From Net: NetName=GND Pin=C2-2
+Removed Pin From Net: NetName=GND Pin=J2-2
+Removed Pin From Net: NetName=GND Pin=R1-1
+Added Pin To Net: NetName=GND2 Pin=C1-2
+Added Pin To Net: NetName=GND2 Pin=C2-2
+Added Pin To Net: NetName=GND2 Pin=J2-2
+Added Pin To Net: NetName=GND2 Pin=R1-1
+Added Net: Name=GND2
+Added Rule: Name=Schematic Supply Nets_6

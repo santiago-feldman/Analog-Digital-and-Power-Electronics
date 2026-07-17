@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=VL2i Pin=TP3-1
+Removed Pin From Net: NetName=GND2 Pin=TP4-1
+Removed Pin From Net: NetName=VL3i Pin=TP9-1
+Removed Pin From Net: NetName=GND Pin=TP10-1
+Added Pin To Net: NetName=VL2i Pin=TP9-1
+Added Pin To Net: NetName=GND2 Pin=TP10-1
+Added Pin To Net: NetName=VL3i Pin=TP11-1
+Added Pin To Net: NetName=GND Pin=TP12-1

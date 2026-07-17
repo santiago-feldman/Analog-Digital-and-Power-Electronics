@@ -1,0 +1,3 @@
+Removed Pin From Net: NetName=GND Pin=Cbulk-1
+Removed Pin From Net: NetName=Vd Pin=Cbulk-2
+Removed Member From Class: ClassName=esquematico Member=Cbulk

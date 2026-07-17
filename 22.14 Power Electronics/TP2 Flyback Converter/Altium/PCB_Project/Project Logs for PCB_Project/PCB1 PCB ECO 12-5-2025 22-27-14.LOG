@@ -1,0 +1,36 @@
+Removed Pin From Net: NetName=NetD4_A Pin=TP3-1
+Removed Pin From Net: NetName=GND Pin=TP6-1
+Removed Pin From Net: NetName=NetC4_1 Pin=TPL1i-1
+Removed Pin From Net: NetName=NetD2_A Pin=TPL1o-1
+Removed Pin From Net: NetName=NetD1_A Pin=TPL2i-1
+Removed Pin From Net: NetName=GND2 Pin=TPL2o-1
+Removed Member From Class: ClassName=TP2_PCB Member=TPL1i
+Removed Member From Class: ClassName=TP2_PCB Member=TPL1o
+Removed Member From Class: ClassName=TP2_PCB Member=TPL2i
+Removed Member From Class: ClassName=TP2_PCB Member=TPL2o
+Change Component Comment : Designator=TP17 Old Comment=TP New Comment=TPt1
+Change Component Comment : Designator=TP2 Old Comment=TP New Comment=TPt2
+Change Component Comment : Designator=TP18 Old Comment=TP New Comment=TPt2
+Change Component Comment : Designator=TP5 Old Comment=TP New Comment=TPt5
+Change Component Comment : Designator=TP1 Old Comment=TPL1i New Comment=TPt1
+Change Component Comment : Designator=TP4 Old Comment=TPL1o New Comment=TPt4
+Change Component Comment : Designator=TP7 Old Comment=TPL2i New Comment=TP
+Change Component Comment : Designator=TP9 Old Comment=TPL2o New Comment=TP
+Change Component Comment : Designator=TP11 Old Comment=TPL3i New Comment=TP
+Change Component Comment : Designator=TP3 Old Comment=TPL3i New Comment=TPt3
+Change Component Comment : Designator=TP13 Old Comment=TPL3o New Comment=TP
+Change Component Comment : Designator=TP6 Old Comment=TPL3o New Comment=TPt6
+Added Component: Designator=TP19(TPTH)
+Added Component: Designator=TP20(TPTH)
+Added Component: Designator=TP21(TPTH)
+Added Component: Designator=TP22(TPTH)
+Added Pin To Net: NetName=NetC4_1 Pin=TP17-1
+Added Pin To Net: NetName=NetD2_A Pin=TP18-1
+Added Pin To Net: NetName=NetD1_A Pin=TP19-1
+Added Pin To Net: NetName=GND2 Pin=TP20-1
+Added Pin To Net: NetName=NetD4_A Pin=TP21-1
+Added Pin To Net: NetName=GND Pin=TP22-1
+Added Member To Class: ClassName=TP2_PCB Member=Component TP19 TPt3
+Added Member To Class: ClassName=TP2_PCB Member=Component TP20 TPt4
+Added Member To Class: ClassName=TP2_PCB Member=Component TP21 TPt5
+Added Member To Class: ClassName=TP2_PCB Member=Component TP22 TPt6

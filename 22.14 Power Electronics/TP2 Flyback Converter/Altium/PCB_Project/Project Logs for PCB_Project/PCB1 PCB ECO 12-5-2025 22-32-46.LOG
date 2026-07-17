@@ -1,0 +1,28 @@
+Removed Pin From Net: NetName=NetC4_1 Pin=TP17-1
+Removed Pin From Net: NetName=GND2 Pin=TP20-1
+Removed Pin From Net: NetName=GND Pin=TP22-1
+Removed Member From Class: ClassName=TP2_PCB Member=TP17
+Removed Member From Class: ClassName=TP2_PCB Member=TP18
+Removed Member From Class: ClassName=TP2_PCB Member=TP19
+Removed Member From Class: ClassName=TP2_PCB Member=TP20
+Removed Member From Class: ClassName=TP2_PCB Member=TP21
+Removed Member From Class: ClassName=TP2_PCB Member=TP22
+Added Pin To Net: NetName=GND2 Pin=D2-A
+Added Pin To Net: NetName=GND2 Pin=Q1-2
+Added Pin To Net: NetName=GND2 Pin=R2-2
+Added Pin To Net: NetName=NetC4_1 Pin=TP1-1
+Added Pin To Net: NetName=GND2 Pin=TP4-1
+Added Pin To Net: NetName=GND Pin=TP10-1
+Change Net Name : Old Net Name=NetC4_1 New Net Name=VL1i
+Added Pin To Net: NetName=VL1o Pin=TP2-1
+Added Net: Name=VL1o
+Added Pin To Net: NetName=VL2i Pin=D1-A
+Added Pin To Net: NetName=VL2i Pin=TP3-1
+Added Net: Name=VL2i
+Added Pin To Net: NetName=VL3i Pin=D4-A
+Added Pin To Net: NetName=VL3i Pin=TP9-1
+Added Net: Name=VL3i
+Added Rule: Name=Schematic Supply Nets_7
+Added Rule: Name=Schematic Supply Nets_8
+Added Rule: Name=Schematic Supply Nets_9
+Added Rule: Name=Schematic Supply Nets_10

@@ -1,0 +1,7 @@
+Removed Pin From Net: NetName=NetC7_1 Pin=C9-1
+Removed Pin From Net: NetName=NetC7_1 Pin=C13-1
+Change Component Footprint: Designator=C13 Old Footprint=CAP200 New Footprint=CAP100RP
+Change Component Comment : Designator=C13 Old Comment=CAP New Comment=CAPPOL
+Added Pin To Net: NetName=NetD5_2 Pin=C9-1
+Added Pin To Net: NetName=NetD5_2 Pin=C13-1
+Change Net Name : Old Net Name=NetD5_2 New Net Name=NetC9_1

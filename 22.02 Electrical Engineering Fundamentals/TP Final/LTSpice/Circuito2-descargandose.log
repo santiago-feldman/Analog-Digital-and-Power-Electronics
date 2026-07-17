@@ -1,0 +1,22 @@
+Circuit: * D:\ITBA\Electrotecnia\TPF\LTS\Circuito2-descargandose.asc
+
+Unknown node in .ic card: "c1" -- ignoring
+Direct Newton iteration for .op point succeeded.
+
+Date: Thu Jun 23 20:21:36 2022
+Total elapsed time: 0.043 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 1043
+traniter = 1040
+tranpoints = 521
+accept = 521
+rejected = 0
+matrix size = 4
+fillins = 0
+solver = Normal
+Matrix Compiler1:      13 opcodes  0.1/[0.0]/0.0
+Matrix Compiler2: off  [0.0]/0.0/0.0
+
